@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Revenue by Region</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+        h1 { color: #2c3e50; margin-bottom: 10px; }
+        p { color: #7f8c8d; margin-bottom: 30px; }
+        .chart-container { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 700px; }
+    </style>
+</head>
+<body>
+    <h1>Sales Revenue by Region</h1>
+    <p>Jan - Jun 2026 | Powered by Python + JavaScript</p>
+    <div class="chart-container">
+        <canvas id="revenueChart"></canvas>
+    </div>
+    <script>
+        const regions = ["North", "South", "East", "West", "Central"];
+        const revenues = [48200, 52100, 45300, 61400, 38900];
+        const ctx = document.getElementById("revenueChart").getContext("2d");
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: regions,
+                datasets: [{ label: "Total Revenue (USD)", data: revenues, backgroundColor: ["#3498db","#2ecc71","#e74c3c","#f39c12","#9b59b6"], borderRadius: 6, borderWidth: 0 }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: "Total Revenue by Region (Jan-Jun 2026)", font: { size: 16, weight: "bold" }, color: "#2c3e50", padding: { bottom: 20 } }
+                },
+                scales: {
+                    y: { beginAtZero: true, ticks: { callback: function(value) { return "USD " + value.toLocaleString(); } }, grid: { color: "#ecf0f1" } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
